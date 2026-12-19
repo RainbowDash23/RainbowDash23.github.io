@@ -1,13 +1,17 @@
 import { SITE_CONFIG } from './config.js';
 import { TRANSLATIONS } from './i18n.js';
+import { initHeroParticles } from './particles.js';
 import { PROJECTS } from './projects.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+
+let particlesController = null;
 
 const state = {
   lang: 'es',
   theme: 'dark',
   category: 'all',
+  activeSection: null,
   menuOpen: false,
   emailCopied: false,
   copyResetTimer: null,
@@ -98,6 +102,10 @@ function updateThemeUI() {
     toggleBtn.setAttribute('title', label);
     toggleBtn.setAttribute('aria-pressed', String(!isDark));
     iconSlot.replaceChildren(createSvgIcon(isDark ? ICONS.sun : ICONS.moon, 18));
+  }
+
+  if (particlesController) {
+    particlesController.setTheme(state.theme);
   }
 }
 
@@ -576,6 +584,97 @@ async function handleCopyEmail() {
   }
 }
 
+function setActiveNavSection(sectionId) {
+  if (state.activeSection === sectionId) return;
+  state.activeSection = sectionId;
+
+  document.querySelectorAll('[data-nav-section]').forEach((link) => {
+    const isMatch = Boolean(sectionId) && link.getAttribute('data-nav-section') === sectionId;
+    link.classList.toggle('is-active', isMatch);
+    if (isMatch) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+function initNavScrollSpy() {
+  const sectionIds = ['about', 'projects', 'capabilities', 'credentials', 'contact'];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el) => el instanceof HTMLElement);
+  const hero = document.getElementById('hero');
+
+  if (sections.length === 0 || typeof IntersectionObserver !== 'function') {
+    return;
+  }
+
+  const ratios = new Map();
+  let heroVisible = true;
+
+  const pickActiveSection = () => {
+    let bestId = null;
+    let bestRatio = 0;
+
+    for (const id of sectionIds) {
+      const r = ratios.get(id) || 0;
+      if (r > bestRatio) {
+        bestRatio = r;
+        bestId = id;
+      }
+    }
+
+    if (bestId && bestRatio > 0) {
+      setActiveNavSection(bestId);
+      return;
+    }
+
+    if (heroVisible) {
+      setActiveNavSection(null);
+    }
+  };
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+      }
+      pickActiveSection();
+    },
+    {
+      rootMargin: '-22% 0px -48% 0px',
+      threshold: [0, 0.1, 0.25, 0.5, 0.75],
+    }
+  );
+
+  for (const sec of sections) {
+    sectionObserver.observe(sec);
+  }
+
+  if (hero instanceof HTMLElement) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          heroVisible = entry.isIntersecting;
+        }
+        pickActiveSection();
+      },
+      { threshold: 0.4 }
+    );
+    heroObserver.observe(hero);
+  }
+
+  document.querySelectorAll('[data-nav-section]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('data-nav-section');
+      if (targetId) {
+        setActiveNavSection(targetId);
+      }
+    });
+  });
+}
+
 function initScrollReveals() {
   const nodes = document.querySelectorAll('.reveal');
   if (nodes.length === 0) return;
@@ -751,9 +850,11 @@ function init() {
         : 'es';
 
   document.documentElement.classList.add('js-ready');
+  particlesController = initHeroParticles('hero-particles');
   hydrateStaticConfig();
   bindEvents();
   updateLanguageUI();
+  initNavScrollSpy();
   initScrollReveals();
 }
 
