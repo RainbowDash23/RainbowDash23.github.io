@@ -1,0 +1,226 @@
+name: Verify and Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Privacy, Security & Static Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned pypdf for PDF privacy inspection
+        run: python -m pip install --no-cache-dir pypdf==6.19.0
+
+      - name: Validate JavaScript module syntax
+        run: |
+          for file in js/*.js; do
+            node --check "$file"
+          done
+
+      - name: Verify structure, CSP/DOM safety, rel attributes, and zero PII leaks
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+          from html.parser import HTMLParser
+          import pypdf
+
+          errors = []
+
+          if os.path.exists('.agent-logs'):
+              errors.append('.agent-logs directory must never be present in the repository')
+
+          required = [
+              'index.html',
+              'css/tokens.css',
+              'css/styles.css',
+              'js/config.js',
+              'js/theme-init.js',
+              'js/i18n.js',
+              'js/projects.js',
+              'js/main.js',
+              'favicon.svg',
+              'robots.txt',
+              'sitemap.xml',
+              'assets/cv/Jose_Ayala_CV_Cybersecurity.pdf',
+              'assets/cv/Jose_Ayala_CV_Software.pdf',
+          ]
+          for req in required:
+              if not os.path.isfile(req):
+                  errors.append(f'Missing required file: {req}')
+
+          # Basic HTML structure, CSP, inline handler & link rel checks
+          with open('index.html', 'r', encoding='utf-8') as f:
+              html_src = f.read()
+
+          if '<!DOCTYPE html>' not in html_src[:64]:
+              errors.append('index.html missing <!DOCTYPE html>')
+          if 'http-equiv="Content-Security-Policy"' not in html_src:
+              errors.append('index.html missing Content-Security-Policy meta tag')
+          if re.search(r'\son[a-z]+\s*=', html_src, re.IGNORECASE):
+              errors.append('Inline event handler detected in index.html')
+          if re.search(r'javascript\s*:', html_src, re.IGNORECASE):
+              errors.append('javascript: URI detected in index.html')
+
+          class SecurityHtmlParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.tags = set()
+                  self.bad_target_links = []
+
+              def handle_starttag(self, tag, attrs):
+                  tag_l = tag.lower()
+                  self.tags.add(tag_l)
+                  if tag_l == 'a':
+                      attr_map = {k.lower(): (v or '') for k, v in attrs}
+                      if attr_map.get('target', '').lower() == '_blank':
+                          rel_tokens = set(attr_map.get('rel', '').lower().split())
+                          if not {'noopener', 'noreferrer'}.issubset(rel_tokens):
+                              self.bad_target_links.append(attr_map.get('href', '<no-href>'))
+
+          parser = SecurityHtmlParser()
+          parser.feed(html_src)
+          for landmark in ('header', 'nav', 'main', 'footer'):
+              if landmark not in parser.tags:
+                  errors.append(f'Missing semantic landmark <{landmark}> in index.html')
+          for bad_href in parser.bad_target_links:
+              errors.append(f'target="_blank" link missing rel="noopener noreferrer": {bad_href}')
+
+          # DOM & execution safety check on JS files
+          unsafe_js_patterns = [
+              ('unsafe_dom_sink', re.compile(r'\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write)\b')),
+              ('eval_call', re.compile(r'\beval\s*\(')),
+              ('new_function', re.compile(r'\bnew\s+Function\b')),
+              ('javascript_uri', re.compile(r'javascript\s*:', re.IGNORECASE)),
+          ]
+          for root, _, files in os.walk('js'):
+              for fname in files:
+                  if fname.endswith('.js'):
+                      fp = os.path.join(root, fname)
+                      txt = open(fp, 'r', encoding='utf-8').read()
+                      for label, pat in unsafe_js_patterns:
+                          if pat.search(txt):
+                              errors.append(f'Unsafe JS pattern ({label}) detected in {fp}')
+
+          # Privacy / PII patterns (generic patterns — never hardcode literal personal data)
+          pii_patterns = [
+              ('mobile_phone', re.compile(r'(?:\+' + '57' + r'[\s.-]*)?(?<![\d.])3\d{2}(?:[\s-]\d{3}[\s-]\d{4}|\d{7})(?![\d.])')),
+              ('colombia_prefix', re.compile(r'\+' + '57' + r'(?=\s*[\d(])')),
+              ('tel_uri', re.compile(r'\b' + 'tel' + r':', re.IGNORECASE)),
+              ('local_user_path', re.compile(r'[A-Za-z]:[\\/](?:Users|Usuarios)[\\/]', re.IGNORECASE)),
+              ('national_id_10d', re.compile(r'(?<![\d.,])1[.,]?0\d{2}[.,]?\d{3}[.,]?\d{3}(?![\d.,])')),
+          ]
+
+          text_exts = {'.html', '.css', '.js', '.json', '.svg', '.txt', '.xml', '.md', '.yml', '.yaml'}
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in {'.git', '.github', 'node_modules', '_site'}]
+              for fname in files:
+                  ext = os.path.splitext(fname)[1].lower()
+                  fp = os.path.join(root, fname)
+                  if ext in text_exts:
+                      content = open(fp, 'r', encoding='utf-8', errors='replace').read()
+                      for label, pat in pii_patterns:
+                          if pat.search(content):
+                              errors.append(f'Privacy pattern ({label}) matched in {fp}')
+                  elif ext == '.pdf':
+                      reader = pypdf.PdfReader(fp)
+                      chunks = [
+                          str(reader.metadata or ''),
+                          str(reader.xmp_metadata or ''),
+                      ]
+                      # Inspect EVERY object in reader.xref including decompressed streams
+                      obj_ids = set()
+                      for xref_table in reader.xref:
+                          obj_ids.update(reader.xref[xref_table].keys())
+                      for obj_id in sorted(obj_ids):
+                          try:
+                              obj = reader.get_object(obj_id)
+                              chunks.append(repr(obj))
+                              if hasattr(obj, 'get_data'):
+                                  chunks.append(obj.get_data().decode('latin1', errors='replace'))
+                          except Exception as exc:
+                              errors.append(f'Failed reading PDF object {obj_id} in {fp}: {exc}')
+                      # Also inspect extracted page text and annotations explicitly
+                      for page in reader.pages:
+                          chunks.append(page.extract_text() or '')
+                          if '/Metadata' in page:
+                              meta_obj = page['/Metadata'].get_object()
+                              if hasattr(meta_obj, 'get_data'):
+                                  chunks.append(meta_obj.get_data().decode('latin1', errors='replace'))
+                          for annot in (page.get('/Annots') or []):
+                              chunks.append(str(annot.get_object()))
+                      combined = '\n'.join(chunks)
+                      for label, pat in pii_patterns:
+                          if pat.search(combined):
+                              errors.append(f'Privacy pattern ({label}) matched inside PDF {fp}')
+
+          if errors:
+              for err in errors:
+                  print(f'ERROR: {err}', file=sys.stderr)
+              sys.exit(1)
+
+          print('All static, security, HTML, JS, and deep PDF xref privacy checks passed.')
+          PY
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Stage public site artifacts only
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp index.html favicon.svg robots.txt sitemap.xml _site/
+          cp -r css js assets _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: '_site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
