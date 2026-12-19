@@ -154,26 +154,16 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   pointer-events: none;
   background-image:
     radial-gradient(
-      ellipse 60% 54% at 50% 44%,
-      rgba(5, 10, 24, 0.56) 0%,
-      rgba(5, 10, 24, 0.46) 58%,
-      rgba(5, 10, 24, 0.66) 100%
+      ellipse 62% 54% at 50% 44%,
+      rgba(7, 7, 9, 0.56) 0%,
+      rgba(7, 7, 9, 0.48) 58%,
+      rgba(7, 7, 9, 0.68) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(5, 10, 24, 0.24) 0%,
-      rgba(5, 10, 24, 0.08) 38%,
-      rgba(5, 10, 24, 0.24) 100%
-    ),
-    radial-gradient(
-      ellipse 46% 38% at 22% 18%,
-      var(--hero-glow-primary),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 42% 36% at 82% 76%,
-      var(--hero-glow-secondary),
-      transparent 74%
+      rgba(7, 7, 9, 0.24) 0%,
+      rgba(7, 7, 9, 0.12) 38%,
+      rgba(7, 7, 9, 0.26) 100%
     );
 }
 
@@ -440,7 +430,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer-backdrop);
-  background-color: rgba(7, 11, 18, 0.72);
+  background-color: rgba(5, 5, 7, 0.76);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -624,7 +614,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .btn--primary .btn-icon-circle {
-  background-color: rgba(8, 19, 29, 0.16);
+  background-color: rgba(9, 9, 11, 0.16);
 }
 
 .btn--secondary .btn-icon-circle,
@@ -638,9 +628,16 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .btn.is-copied {
-  border-color: var(--color-success);
-  background-color: var(--color-success-soft);
-  color: var(--color-success-text);
+  background-image: none;
+  border-color: var(--color-status-border);
+  background-color: var(--color-status-soft);
+  color: var(--color-status-text);
+  box-shadow: var(--shadow-inset-top);
+}
+
+.btn.is-copied .btn-icon-circle {
+  background-color: rgba(228, 228, 231, 0.16);
+  color: var(--color-status-text);
 }
 
 .social-chip {
@@ -703,7 +700,8 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-success);
+  background-color: var(--color-status);
+  box-shadow: 0 0 8px rgba(212, 212, 216, 0.42);
   flex-shrink: 0;
 }
 
@@ -713,6 +711,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   padding: 0.34rem 0.85rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-border-subtle);
   color: var(--color-accent-soft-text);
   font-size: 0.78rem;
   font-weight: 700;
@@ -738,7 +737,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   margin-top: 0.85rem;
   font-size: 1.05rem;
   color: var(--color-text-secondary);
-  text-shadow: 0 1px 12px rgba(5, 10, 24, 0.68);
+  text-shadow: 0 1px 12px rgba(7, 7, 9, 0.72);
 }
 
 .tag-pill {
@@ -757,14 +756,14 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 
 .tag-pill--accent {
   background-color: var(--color-accent-soft);
-  border-color: transparent;
+  border-color: var(--color-border-hero-badge);
   color: var(--color-accent-soft-text);
 }
 
 .tag-pill--success {
-  background-color: var(--color-success-soft);
-  border-color: transparent;
-  color: var(--color-success-text);
+  background-color: var(--color-status-soft);
+  border-color: var(--color-border-hero-badge);
+  color: var(--color-status-text);
 }
 
 /* ==========================================================================
@@ -843,7 +842,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   line-height: 1.65;
   color: var(--color-text-secondary);
   text-wrap: balance;
-  text-shadow: 0 1px 14px rgba(5, 10, 24, 0.72);
+  text-shadow: 0 1px 14px rgba(7, 7, 9, 0.76);
 }
 
 .hero-actions {
@@ -958,7 +957,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .about-copy {
   display: grid;
   gap: 1.1rem;
-  text-shadow: 0 1px 12px rgba(5, 10, 24, 0.68);
+  text-shadow: 0 1px 12px rgba(7, 7, 9, 0.72);
 }
 
 .about-lead {
@@ -1057,7 +1056,8 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 
 .filter-pill.is-active {
   background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-image: var(--gradient-cta-primary);
+  border-color: transparent;
   color: var(--color-accent-contrast);
 }
 
@@ -1403,8 +1403,8 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   border-top: 1px solid var(--color-border-card);
   background: linear-gradient(
     to bottom,
-    rgba(5, 10, 24, 0.28) 0%,
-    rgba(5, 10, 24, 0.56) 100%
+    rgba(7, 7, 9, 0.32) 0%,
+    rgba(7, 7, 9, 0.62) 100%
   );
 }
 
@@ -1478,15 +1478,15 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
     background-image:
       radial-gradient(
         ellipse 82% 58% at 50% 42%,
-        rgba(5, 10, 24, 0.58) 0%,
-        rgba(5, 10, 24, 0.48) 60%,
-        rgba(5, 10, 24, 0.68) 100%
+        rgba(7, 7, 9, 0.58) 0%,
+        rgba(7, 7, 9, 0.5) 60%,
+        rgba(7, 7, 9, 0.7) 100%
       ),
       linear-gradient(
         to bottom,
-        rgba(5, 10, 24, 0.28) 0%,
-        rgba(5, 10, 24, 0.12) 40%,
-        rgba(5, 10, 24, 0.28) 100%
+        rgba(7, 7, 9, 0.28) 0%,
+        rgba(7, 7, 9, 0.14) 40%,
+        rgba(7, 7, 9, 0.3) 100%
       );
   }
 }

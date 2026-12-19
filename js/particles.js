@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Global Ambient Constellation Particles — Vanilla ES6 Module (Dark-Only)
-   Subtle cyan/indigo node constellation rendered on a fixed viewport canvas:
+   Global Ambient Constellation Particles — Vanilla ES6 Module (Monochrome)
+   Subtle silver dust nodes & lines rendered on a fixed viewport canvas:
    - Max 42 particles on desktop, max 18 on mobile (<= 768px)
    - Device pixel ratio capped at 2
    - Auto-pauses rAF when document.hidden === true
@@ -13,11 +13,11 @@ const MOBILE_MAX_PARTICLES = 18;
 const MOBILE_BREAKPOINT = 768;
 
 const PALETTE = Object.freeze({
-  nodes: Object.freeze(['56, 189, 248', '103, 232, 249', '129, 140, 248']),
-  linkRgb: '96, 165, 250',
-  nodeAlphaMin: 0.22,
-  nodeAlphaMax: 0.5,
-  linkAlphaMax: 0.14,
+  nodes: Object.freeze(['218, 218, 226', '186, 186, 196', '152, 152, 162']),
+  linkRgb: '212, 212, 220',
+  nodeAlphaMin: 0.14,
+  nodeAlphaMax: 0.36,
+  linkAlphaMax: 0.09,
 });
 
 function createDeterministicSeed(index) {

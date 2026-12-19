@@ -1,96 +1,96 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Vet-App multi-clinic veterinary platform interface preview">
   <defs>
     <linearGradient id="bg-vet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f1722"/>
-      <stop offset="100%" stop-color="#14202e"/>
+      <stop offset="0%" stop-color="#09090c"/>
+      <stop offset="100%" stop-color="#121216"/>
     </linearGradient>
     <linearGradient id="accent-vet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
+      <stop offset="0%" stop-color="#e4e4e7"/>
+      <stop offset="100%" stop-color="#9898a2"/>
     </linearGradient>
   </defs>
   <rect width="960" height="600" fill="url(#bg-vet)"/>
-  <circle cx="820" cy="110" r="190" fill="#2dd4bf" opacity="0.06"/>
-  <circle cx="140" cy="520" r="170" fill="#38bdf8" opacity="0.06"/>
+  <circle cx="820" cy="110" r="190" fill="#d4d4dc" opacity="0.04"/>
+  <circle cx="140" cy="520" r="170" fill="#b4b4be" opacity="0.04"/>
 
   <!-- App Window Frame -->
-  <rect x="52" y="46" width="856" height="508" rx="24" fill="#131c28" stroke="#2a394d" stroke-width="1.5"/>
+  <rect x="52" y="46" width="856" height="508" rx="24" fill="#101014" stroke="#2c2c34" stroke-width="1.5"/>
   <!-- Top Bar -->
-  <rect x="52" y="46" width="856" height="54" rx="24" fill="#182332"/>
-  <rect x="52" y="76" width="856" height="24" fill="#182332"/>
-  <line x1="52" y1="100" x2="908" y2="100" stroke="#263447" stroke-width="1"/>
-  <circle cx="84" cy="73" r="6" fill="#475569"/>
-  <circle cx="104" cy="73" r="6" fill="#475569"/>
-  <circle cx="124" cy="73" r="6" fill="#475569"/>
-  <rect x="156" y="61" width="170" height="24" rx="12" fill="#0f1722" stroke="#2b3b50" stroke-width="1"/>
-  <text x="174" y="77" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Vet-App · Multi-Clinic</text>
-  <rect x="752" y="60" width="132" height="26" rx="13" fill="#0f2f38" stroke="#2dd4bf" stroke-width="1" stroke-opacity="0.5"/>
-  <circle cx="769" cy="73" r="4" fill="#2dd4bf"/>
-  <text x="781" y="77" fill="#99f6e4" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">NFC Reader Ready</text>
+  <rect x="52" y="46" width="856" height="54" rx="24" fill="#16161c"/>
+  <rect x="52" y="76" width="856" height="24" fill="#16161c"/>
+  <line x1="52" y1="100" x2="908" y2="100" stroke="#26262e" stroke-width="1"/>
+  <circle cx="84" cy="73" r="6" fill="#44444e"/>
+  <circle cx="104" cy="73" r="6" fill="#44444e"/>
+  <circle cx="124" cy="73" r="6" fill="#44444e"/>
+  <rect x="156" y="61" width="170" height="24" rx="12" fill="#0d0d11" stroke="#2c2c34" stroke-width="1"/>
+  <text x="174" y="77" fill="#c8c8d0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Vet-App · Multi-Clinic</text>
+  <rect x="752" y="60" width="132" height="26" rx="13" fill="#1e1e24" stroke="#8e8e98" stroke-width="1" stroke-opacity="0.55"/>
+  <circle cx="769" cy="73" r="4" fill="#d4d4d8"/>
+  <text x="781" y="77" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">NFC Reader Ready</text>
 
   <!-- Left Sidebar -->
-  <rect x="72" y="118" width="196" height="416" rx="18" fill="#0f1722" stroke="#223042" stroke-width="1"/>
-  <rect x="88" y="138" width="164" height="38" rx="12" fill="#182a3b" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4"/>
-  <text x="108" y="162" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Clinical Records</text>
-  <rect x="88" y="188" width="164" height="34" rx="10" fill="#141e2c"/>
-  <text x="108" y="209" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Patients &amp; Owners</text>
-  <rect x="88" y="232" width="164" height="34" rx="10" fill="#141e2c"/>
-  <text x="108" y="253" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Appointments</text>
-  <rect x="88" y="276" width="164" height="34" rx="10" fill="#141e2c"/>
-  <text x="108" y="297" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">NFC Keychains</text>
+  <rect x="72" y="118" width="196" height="416" rx="18" fill="#0c0c10" stroke="#23232a" stroke-width="1"/>
+  <rect x="88" y="138" width="164" height="38" rx="12" fill="#1d1d24" stroke="#a1a1aa" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="108" y="162" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Clinical Records</text>
+  <rect x="88" y="188" width="164" height="34" rx="10" fill="#141419"/>
+  <text x="108" y="209" fill="#9898a2" font-family="system-ui, sans-serif" font-size="12.5">Patients &amp; Owners</text>
+  <rect x="88" y="232" width="164" height="34" rx="10" fill="#141419"/>
+  <text x="108" y="253" fill="#9898a2" font-family="system-ui, sans-serif" font-size="12.5">Appointments</text>
+  <rect x="88" y="276" width="164" height="34" rx="10" fill="#141419"/>
+  <text x="108" y="297" fill="#9898a2" font-family="system-ui, sans-serif" font-size="12.5">NFC Keychains</text>
 
   <!-- NFC Badge Visual in Sidebar -->
-  <rect x="88" y="348" width="164" height="168" rx="16" fill="#131f2e" stroke="#25364a" stroke-width="1"/>
-  <circle cx="170" cy="408" r="34" fill="#0f2934" stroke="url(#accent-vet)" stroke-width="2"/>
-  <path d="M158 408 a12 12 0 0 1 24 0" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M151 408 a19 19 0 0 1 38 0" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-  <circle cx="170" cy="414" r="4" fill="#e0f2fe"/>
-  <text x="170" y="466" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">NFC Tag Lookup</text>
-  <text x="170" y="486" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">UID: 04:A8:3F:9C</text>
+  <rect x="88" y="348" width="164" height="168" rx="16" fill="#131318" stroke="#26262e" stroke-width="1"/>
+  <circle cx="170" cy="408" r="34" fill="#1a1a20" stroke="url(#accent-vet)" stroke-width="2"/>
+  <path d="M158 408 a12 12 0 0 1 24 0" fill="none" stroke="#d4d4d8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M151 408 a19 19 0 0 1 38 0" fill="none" stroke="#9898a2" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="170" cy="414" r="4" fill="#e4e4e7"/>
+  <text x="170" y="466" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="12.5" font-weight="600">NFC Tag Lookup</text>
+  <text x="170" y="486" text-anchor="middle" fill="#9898a2" font-family="monospace" font-size="11">UID: 04:A8:3F:9C</text>
 
   <!-- Main Content Area -->
   <!-- Top Metric Cards -->
-  <rect x="288" y="118" width="190" height="92" rx="18" fill="#0f1722" stroke="#223042" stroke-width="1"/>
-  <text x="308" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Active Clinics</text>
-  <text x="308" y="186" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Multi-Tenant</text>
+  <rect x="288" y="118" width="190" height="92" rx="18" fill="#0c0c10" stroke="#23232a" stroke-width="1"/>
+  <text x="308" y="146" fill="#9898a2" font-family="system-ui, sans-serif" font-size="12">Active Clinics</text>
+  <text x="308" y="186" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="28" font-weight="700">Multi-Tenant</text>
 
-  <rect x="494" y="118" width="190" height="92" rx="18" fill="#0f1722" stroke="#223042" stroke-width="1"/>
-  <text x="514" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Patient Lookup</text>
-  <text x="514" y="186" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Instant NFC</text>
+  <rect x="494" y="118" width="190" height="92" rx="18" fill="#0c0c10" stroke="#23232a" stroke-width="1"/>
+  <text x="514" y="146" fill="#9898a2" font-family="system-ui, sans-serif" font-size="12">Patient Lookup</text>
+  <text x="514" y="186" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Instant NFC</text>
 
-  <rect x="700" y="118" width="188" height="92" rx="18" fill="#0f1722" stroke="#223042" stroke-width="1"/>
-  <text x="720" y="146" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Data Isolation</text>
-  <text x="720" y="186" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Scoped RBAC</text>
+  <rect x="700" y="118" width="188" height="92" rx="18" fill="#0c0c10" stroke="#23232a" stroke-width="1"/>
+  <text x="720" y="146" fill="#9898a2" font-family="system-ui, sans-serif" font-size="12">Data Isolation</text>
+  <text x="720" y="186" fill="#c4c4ce" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Scoped RBAC</text>
 
   <!-- Patient Record Card -->
-  <rect x="288" y="228" width="600" height="306" rx="20" fill="#0f1722" stroke="#243347" stroke-width="1"/>
-  <text x="314" y="264" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Electronic Medical Record · Assisted Triage</text>
-  <rect x="752" y="245" width="114" height="26" rx="13" fill="#122d3a"/>
-  <text x="809" y="262" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Synced Record</text>
-  <line x1="314" y1="286" x2="862" y2="286" stroke="#1f2d3f" stroke-width="1"/>
+  <rect x="288" y="228" width="600" height="306" rx="20" fill="#0c0c10" stroke="#26262e" stroke-width="1"/>
+  <text x="314" y="264" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Electronic Medical Record · Assisted Triage</text>
+  <rect x="752" y="245" width="114" height="26" rx="13" fill="#1e1e25" stroke="#3c3c46" stroke-width="1"/>
+  <text x="809" y="262" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Synced Record</text>
+  <line x1="314" y1="286" x2="862" y2="286" stroke="#202027" stroke-width="1"/>
 
   <!-- Rows -->
-  <rect x="314" y="304" width="548" height="58" rx="14" fill="#141f2d" stroke="#233346" stroke-width="1"/>
-  <circle cx="344" cy="333" r="14" fill="#173344"/>
-  <text x="344" y="338" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P1</text>
-  <text x="372" y="328" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Vaccination &amp; Preventive Schedule</text>
-  <text x="372" y="348" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Owner linked · Automated clinical history timeline</text>
-  <rect x="760" y="320" width="84" height="26" rx="13" fill="#0f2d2a"/>
-  <text x="802" y="337" text-anchor="middle" fill="#5eead4" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Verified</text>
+  <rect x="314" y="304" width="548" height="58" rx="14" fill="#141419" stroke="#26262e" stroke-width="1"/>
+  <circle cx="344" cy="333" r="14" fill="#202027"/>
+  <text x="344" y="338" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P1</text>
+  <text x="372" y="328" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Vaccination &amp; Preventive Schedule</text>
+  <text x="372" y="348" fill="#9898a2" font-family="system-ui, sans-serif" font-size="11.5">Owner linked · Automated clinical history timeline</text>
+  <rect x="760" y="320" width="84" height="26" rx="13" fill="#222229" stroke="#484854" stroke-width="1"/>
+  <text x="802" y="337" text-anchor="middle" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Verified</text>
 
-  <rect x="314" y="376" width="548" height="58" rx="14" fill="#141f2d" stroke="#233346" stroke-width="1"/>
-  <circle cx="344" cy="405" r="14" fill="#173344"/>
-  <text x="344" y="410" text-anchor="middle" fill="#2dd4bf" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P2</text>
-  <text x="372" y="400" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Multi-Clinic Appointment Queue</text>
-  <text x="372" y="420" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Doctor assignment · Consultation notes &amp; prescriptions</text>
-  <rect x="760" y="392" width="84" height="26" rx="13" fill="#152c3f"/>
-  <text x="802" y="409" text-anchor="middle" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Scheduled</text>
+  <rect x="314" y="376" width="548" height="58" rx="14" fill="#141419" stroke="#26262e" stroke-width="1"/>
+  <circle cx="344" cy="405" r="14" fill="#202027"/>
+  <text x="344" y="410" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">P2</text>
+  <text x="372" y="400" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">Multi-Clinic Appointment Queue</text>
+  <text x="372" y="420" fill="#9898a2" font-family="system-ui, sans-serif" font-size="11.5">Doctor assignment · Consultation notes &amp; prescriptions</text>
+  <rect x="760" y="392" width="84" height="26" rx="13" fill="#1d1d24" stroke="#3c3c46" stroke-width="1"/>
+  <text x="802" y="409" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Scheduled</text>
 
-  <rect x="314" y="448" width="548" height="58" rx="14" fill="#141f2d" stroke="#233346" stroke-width="1"/>
-  <circle cx="344" cy="477" r="14" fill="#173344"/>
-  <text x="344" y="482" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ID</text>
-  <text x="372" y="472" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">NFC Keychain Assisted Check-in</text>
-  <text x="372" y="492" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Tap collar tag to surface allergies, meds and clinical dossier</text>
-  <rect x="760" y="464" width="84" height="26" rx="13" fill="#172c3a"/>
-  <text x="802" y="481" text-anchor="middle" fill="#bae6fd" font-family="system-ui, sans-serif" font-size="11" font-weight="600">NFC Link</text>
+  <rect x="314" y="448" width="548" height="58" rx="14" fill="#141419" stroke="#26262e" stroke-width="1"/>
+  <circle cx="344" cy="477" r="14" fill="#202027"/>
+  <text x="344" y="482" text-anchor="middle" fill="#c8c8d0" font-family="system-ui, sans-serif" font-size="12" font-weight="700">ID</text>
+  <text x="372" y="472" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="13.5" font-weight="600">NFC Keychain Assisted Check-in</text>
+  <text x="372" y="492" fill="#9898a2" font-family="system-ui, sans-serif" font-size="11.5">Tap collar tag to surface allergies, meds and clinical dossier</text>
+  <rect x="760" y="464" width="84" height="26" rx="13" fill="#1d1d24" stroke="#3c3c46" stroke-width="1"/>
+  <text x="802" y="481" text-anchor="middle" fill="#d4d4d8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">NFC Link</text>
 </svg>

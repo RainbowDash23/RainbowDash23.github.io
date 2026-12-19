@@ -1,63 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="E-Commerce REST API Django and PostgreSQL schema preview">
   <defs>
     <linearGradient id="bg-ecom" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d121a"/>
-      <stop offset="100%" stop-color="#141e2c"/>
+      <stop offset="0%" stop-color="#09090c"/>
+      <stop offset="100%" stop-color="#121217"/>
     </linearGradient>
   </defs>
   <rect width="960" height="600" fill="url(#bg-ecom)"/>
-  <circle cx="190" cy="490" r="180" fill="#38bdf8" opacity="0.06"/>
-  <circle cx="810" cy="120" r="160" fill="#34d399" opacity="0.05"/>
+  <circle cx="190" cy="490" r="180" fill="#d4d4dc" opacity="0.04"/>
+  <circle cx="810" cy="120" r="160" fill="#b4b4be" opacity="0.04"/>
 
-  <rect x="56" y="48" width="848" height="504" rx="26" fill="#131b27" stroke="#2a384d" stroke-width="1.5"/>
+  <rect x="56" y="48" width="848" height="504" rx="26" fill="#101014" stroke="#2c2c34" stroke-width="1.5"/>
 
   <!-- Top Header -->
-  <text x="92" y="102" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="22" font-weight="700">E-Commerce REST API</text>
-  <text x="92" y="128" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13.5">Django REST Framework · PostgreSQL · Token Authentication</text>
-  <rect x="708" y="80" width="160" height="34" rx="17" fill="#0f2c2a" stroke="#34d399" stroke-width="1" stroke-opacity="0.45"/>
-  <text x="788" y="101" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="600">REST / OpenAPI</text>
-  <line x1="92" y1="152" x2="868" y2="152" stroke="#223043" stroke-width="1"/>
+  <text x="92" y="102" fill="#e4e4e7" font-family="system-ui, sans-serif" font-size="22" font-weight="700">E-Commerce REST API</text>
+  <text x="92" y="128" fill="#9898a2" font-family="system-ui, sans-serif" font-size="13.5">Django REST Framework · PostgreSQL · Token Authentication</text>
+  <rect x="708" y="80" width="160" height="34" rx="17" fill="#1e1e25" stroke="#7c7c86" stroke-width="1" stroke-opacity="0.55"/>
+  <text x="788" y="101" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="12" font-weight="600">REST / OpenAPI</text>
+  <line x1="92" y1="152" x2="868" y2="152" stroke="#23232b" stroke-width="1"/>
 
   <!-- Left Column: Endpoints -->
-  <text x="92" y="186" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="600">CORE ENDPOINTS</text>
+  <text x="92" y="186" fill="#c8c8d0" font-family="monospace" font-size="12" font-weight="600">CORE ENDPOINTS</text>
 
-  <rect x="92" y="204" width="444" height="58" rx="16" fill="#0f1621" stroke="#243347" stroke-width="1"/>
-  <rect x="108" y="220" width="58" height="26" rx="13" fill="#0f2d2a"/>
-  <text x="137" y="237" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="11.5" font-weight="700">GET</text>
-  <text x="182" y="238" fill="#f1f5f9" font-family="monospace" font-size="13">/api/v1/products/?stock=in</text>
+  <rect x="92" y="204" width="444" height="58" rx="16" fill="#0d0d11" stroke="#26262e" stroke-width="1"/>
+  <rect x="108" y="220" width="58" height="26" rx="13" fill="#22222a" stroke="#4c4c58" stroke-width="1"/>
+  <text x="137" y="237" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="11.5" font-weight="700">GET</text>
+  <text x="182" y="238" fill="#e4e4e7" font-family="monospace" font-size="13">/api/v1/products/?stock=in</text>
 
-  <rect x="92" y="276" width="444" height="58" rx="16" fill="#0f1621" stroke="#243347" stroke-width="1"/>
-  <rect x="108" y="292" width="58" height="26" rx="13" fill="#102a3c"/>
-  <text x="137" y="309" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="700">POST</text>
-  <text x="182" y="310" fill="#f1f5f9" font-family="monospace" font-size="13">/api/v1/cart/items/</text>
+  <rect x="92" y="276" width="444" height="58" rx="16" fill="#0d0d11" stroke="#26262e" stroke-width="1"/>
+  <rect x="108" y="292" width="58" height="26" rx="13" fill="#1c1c23" stroke="#42424d" stroke-width="1"/>
+  <text x="137" y="309" text-anchor="middle" fill="#d4d4d8" font-family="monospace" font-size="11.5" font-weight="700">POST</text>
+  <text x="182" y="310" fill="#e4e4e7" font-family="monospace" font-size="13">/api/v1/cart/items/</text>
 
-  <rect x="92" y="348" width="444" height="58" rx="16" fill="#0f1621" stroke="#243347" stroke-width="1"/>
-  <rect x="108" y="364" width="58" height="26" rx="13" fill="#102a3c"/>
-  <text x="137" y="381" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11.5" font-weight="700">POST</text>
-  <text x="182" y="382" fill="#f1f5f9" font-family="monospace" font-size="13">/api/v1/orders/checkout/</text>
+  <rect x="92" y="348" width="444" height="58" rx="16" fill="#0d0d11" stroke="#26262e" stroke-width="1"/>
+  <rect x="108" y="364" width="58" height="26" rx="13" fill="#1c1c23" stroke="#42424d" stroke-width="1"/>
+  <text x="137" y="381" text-anchor="middle" fill="#d4d4d8" font-family="monospace" font-size="11.5" font-weight="700">POST</text>
+  <text x="182" y="382" fill="#e4e4e7" font-family="monospace" font-size="13">/api/v1/orders/checkout/</text>
 
-  <rect x="92" y="420" width="444" height="58" rx="16" fill="#0f1621" stroke="#243347" stroke-width="1"/>
-  <rect x="108" y="436" width="58" height="26" rx="13" fill="#1e293b"/>
-  <text x="137" y="453" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11.5" font-weight="700">AUTH</text>
-  <text x="182" y="454" fill="#f1f5f9" font-family="monospace" font-size="13">Authorization: Token &lt;key&gt;</text>
+  <rect x="92" y="420" width="444" height="58" rx="16" fill="#0d0d11" stroke="#26262e" stroke-width="1"/>
+  <rect x="108" y="436" width="58" height="26" rx="13" fill="#18181f" stroke="#363640" stroke-width="1"/>
+  <text x="137" y="453" text-anchor="middle" fill="#c4c4ce" font-family="monospace" font-size="11.5" font-weight="700">AUTH</text>
+  <text x="182" y="454" fill="#e4e4e7" font-family="monospace" font-size="13">Authorization: Token &lt;key&gt;</text>
 
   <!-- Right Column: Relational Schema -->
-  <text x="564" y="186" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="600">RELATIONAL INTEGRITY</text>
-  <rect x="564" y="204" width="304" height="274" rx="20" fill="#0f1621" stroke="#26374d" stroke-width="1"/>
+  <text x="564" y="186" fill="#c8c8d0" font-family="monospace" font-size="12" font-weight="600">RELATIONAL INTEGRITY</text>
+  <rect x="564" y="204" width="304" height="274" rx="20" fill="#0d0d11" stroke="#282830" stroke-width="1"/>
 
-  <rect x="588" y="226" width="256" height="62" rx="14" fill="#152030" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4"/>
-  <text x="608" y="252" fill="#f1f5f9" font-family="monospace" font-size="13" font-weight="600">Product &amp; Inventory</text>
-  <text x="608" y="273" fill="#94a3b8" font-family="monospace" font-size="11.5">sku · price · stock_qty</text>
+  <rect x="588" y="226" width="256" height="62" rx="14" fill="#16161c" stroke="#8e8e98" stroke-width="1" stroke-opacity="0.45"/>
+  <text x="608" y="252" fill="#e4e4e7" font-family="monospace" font-size="13" font-weight="600">Product &amp; Inventory</text>
+  <text x="608" y="273" fill="#9898a2" font-family="monospace" font-size="11.5">sku · price · stock_qty</text>
 
-  <line x1="716" y1="288" x2="716" y2="308" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="716" y1="288" x2="716" y2="308" stroke="#9898a2" stroke-width="1.5" stroke-dasharray="4 3"/>
 
-  <rect x="588" y="308" width="256" height="62" rx="14" fill="#152030" stroke="#2e4057" stroke-width="1"/>
-  <text x="608" y="334" fill="#f1f5f9" font-family="monospace" font-size="13" font-weight="600">Cart &amp; LineItems</text>
-  <text x="608" y="355" fill="#94a3b8" font-family="monospace" font-size="11.5">user_fk · qty · subtotal</text>
+  <rect x="588" y="308" width="256" height="62" rx="14" fill="#16161c" stroke="#32323c" stroke-width="1"/>
+  <text x="608" y="334" fill="#e4e4e7" font-family="monospace" font-size="13" font-weight="600">Cart &amp; LineItems</text>
+  <text x="608" y="355" fill="#9898a2" font-family="monospace" font-size="11.5">user_fk · qty · subtotal</text>
 
-  <line x1="716" y1="370" x2="716" y2="390" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="716" y1="370" x2="716" y2="390" stroke="#c8c8d0" stroke-width="1.5" stroke-dasharray="4 3"/>
 
-  <rect x="588" y="390" width="256" height="62" rx="14" fill="#132528" stroke="#34d399" stroke-width="1" stroke-opacity="0.45"/>
-  <text x="608" y="416" fill="#ecfdf5" font-family="monospace" font-size="13" font-weight="600">Atomic Order Commit</text>
-  <text x="608" y="437" fill="#6ee7b7" font-family="monospace" font-size="11.5">status · stock_decrement</text>
+  <rect x="588" y="390" width="256" height="62" rx="14" fill="#1d1d24" stroke="#a1a1aa" stroke-width="1" stroke-opacity="0.5"/>
+  <text x="608" y="416" fill="#ececf0" font-family="monospace" font-size="13" font-weight="600">Atomic Order Commit</text>
+  <text x="608" y="437" fill="#c8c8d0" font-family="monospace" font-size="11.5">status · stock_decrement</text>
 </svg>

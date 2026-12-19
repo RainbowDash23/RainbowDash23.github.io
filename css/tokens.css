@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Design System Tokens — Jose Ayala Portfolio (Dark-Only Atmospheric Edition)
-   Midnight Blue palette calibrated over persistent monochrome Killua artwork.
+   Design System Tokens — Jose Ayala Portfolio (Low-Luminosity Monochrome)
+   Obsidian / Graphite / Soft Satin-Silver palette harmonized with Killua bg.
    WCAG 2.2 AA verified against worst-case bright background pixels & surfaces.
    Self-hosted variable WOFF2 typography (zero third-party requests).
    ========================================================================== */
@@ -28,61 +28,59 @@
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', monospace;
 
-  /* Base Canvas & Semi-Translucent Elevated Surfaces (persistent background breathes through) */
-  --bg-canvas: #050a18;
+  /* Base Canvas & Semi-Translucent Graphite-Obsidian Surfaces */
+  --bg-canvas: #070709;
   --color-bg: var(--bg-canvas);
-  --color-bg-subtle: #081022;
-  --color-surface: rgba(9, 15, 29, 0.84);
-  --color-surface-solid: #090f1d;
-  --color-surface-shell: rgba(11, 19, 36, 0.72);
-  --color-surface-elevated: rgba(14, 24, 46, 0.86);
-  --color-surface-hover: rgba(23, 36, 64, 0.92);
-  --color-surface-nav: rgba(7, 13, 28, 0.82);
-  --color-surface-nav-solid: #081021;
-  --color-hero-btn-bg: rgba(9, 15, 29, 0.82);
-  --color-hero-btn-hover: rgba(17, 27, 48, 0.94);
+  --color-bg-subtle: #0d0d10;
+  --color-surface: rgba(14, 14, 18, 0.85);
+  --color-surface-solid: #0f0f12;
+  --color-surface-shell: rgba(14, 14, 18, 0.76);
+  --color-surface-elevated: rgba(22, 22, 27, 0.88);
+  --color-surface-hover: rgba(32, 32, 39, 0.94);
+  --color-surface-nav: rgba(11, 11, 14, 0.84);
+  --color-surface-nav-solid: #0c0c0f;
+  --color-hero-btn-bg: rgba(14, 14, 18, 0.84);
+  --color-hero-btn-hover: rgba(26, 26, 32, 0.94);
 
-  /* Text Hierarchy (all >= 4.5:1 even against worst-case filtered white artwork pixel) */
-  --color-text: #f3f7ff;
-  --color-text-secondary: #c8d6eb;
-  --color-text-muted: #9eb3d1;
+  /* Soft Silver Low-Luminosity Text Hierarchy (all >= 4.5:1 over worst-case scrim) */
+  --color-text: #e4e4e7;
+  --color-text-secondary: #b6b6bf;
+  --color-text-muted: #9898a2;
 
-  /* Borders & Interactive Control Outlines (>= 3.0:1 SC 1.4.11 on all surfaces & scrim) */
-  --color-border-subtle: rgba(108, 134, 176, 0.28);
-  --color-border-card: rgba(120, 149, 194, 0.34);
-  --color-border-control: #708bb5;
-  --color-border-strong: #8ba5ce;
-  --color-border-hero-badge: rgba(56, 189, 248, 0.48);
+  /* Silver-Graphite Borders & Control Outlines (>= 3.0:1 SC 1.4.11 on all surfaces & scrim) */
+  --color-border-subtle: rgba(180, 180, 190, 0.18);
+  --color-border-card: rgba(196, 196, 206, 0.24);
+  --color-border-control: #82828c;
+  --color-border-strong: #a1a1aa;
+  --color-border-hero-badge: rgba(212, 212, 216, 0.36);
 
-  /* Signature Cyan -> Electric Blue -> Indigo Accent System */
-  --color-accent: #38bdf8;
-  --color-accent-strong: #7dd3fc;
-  --color-accent-blue: #60a5fa;
-  --color-accent-indigo: #818cf8;
-  --color-accent-contrast: #04101f;
-  --color-accent-soft: rgba(14, 36, 61, 0.92);
-  --color-accent-soft-text: #8ddbff;
+  /* Satin-Silver Monochrome Accent System (zero cyan, blue, indigo, or green) */
+  --color-accent: #d4d4d8;
+  --color-accent-strong: #e4e4e7;
+  --color-accent-mid: #a1a1aa;
+  --color-accent-contrast: #09090b;
+  --color-accent-soft: rgba(30, 30, 36, 0.92);
+  --color-accent-soft-text: #d8d8de;
 
-  /* Hero & Primary CTA Gradients (every stop verified >= 4.5:1 WCAG AA) */
-  --gradient-hero-name: linear-gradient(95deg, #67e8f9 0%, #38bdf8 48%, #818cf8 100%);
-  --gradient-cta-primary: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
-  --gradient-cta-primary-hover: linear-gradient(135deg, #67e8f9 0%, #7dd3fc 100%);
+  /* Hero Metallic Brushed-Silver & Satin Primary CTA Gradients */
+  --gradient-hero-name: linear-gradient(96deg, #ececf0 0%, #c8c8d0 50%, #9898a2 100%);
+  --gradient-cta-primary: linear-gradient(135deg, #d4d4d8 0%, #b8b8c2 100%);
+  --gradient-cta-primary-hover: linear-gradient(135deg, #e2e2e6 0%, #c8c8d0 100%);
 
-  /* Semantic Status (strictly for live status & feedback) */
-  --color-success: #34d399;
-  --color-success-soft: rgba(11, 41, 38, 0.94);
-  --color-success-text: #6ee7b7;
+  /* Monochrome Status & Feedback (elevated graphite + crisp silver) */
+  --color-status: #d4d4d8;
+  --color-status-border: #d4d4d8;
+  --color-status-soft: rgba(34, 34, 41, 0.95);
+  --color-status-text: #ececf0;
 
   /* Focus Ring */
-  --color-focus: #7dd3fc;
+  --color-focus: #e4e4e7;
 
-  /* Ambient Depth & Inner Hairline Highlight */
-  --shadow-ambient: 0 22px 48px -20px rgba(2, 6, 16, 0.82);
-  --shadow-nav: 0 14px 36px -14px rgba(2, 6, 16, 0.8);
-  --shadow-cta-glow: 0 10px 28px -10px rgba(56, 189, 248, 0.42);
-  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --hero-glow-primary: rgba(56, 189, 248, 0.08);
-  --hero-glow-secondary: rgba(129, 140, 248, 0.06);
+  /* Ambient Depth & Subtle Machined-Silver Hairline Highlight */
+  --shadow-ambient: 0 22px 48px -20px rgba(0, 0, 0, 0.85);
+  --shadow-nav: 0 14px 36px -14px rgba(0, 0, 0, 0.82);
+  --shadow-cta-glow: 0 10px 26px -12px rgba(212, 212, 216, 0.28);
+  --shadow-inset-top: inset 0 1px 0 rgba(228, 228, 231, 0.08);
 
   /* Coherent Rounded Radii Scale (zero 90-degree brutalism) */
   --radius-xs: 8px;
