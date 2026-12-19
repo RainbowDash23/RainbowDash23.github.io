@@ -67,7 +67,7 @@ ol {
   list-style: none;
 }
 
-/* Focus ring (rounded, high contrast across both themes) */
+/* Focus ring (rounded, high contrast) */
 :focus-visible {
   outline: 2.5px solid var(--color-focus);
   outline-offset: 3px;
@@ -114,8 +114,76 @@ ol {
   pointer-events: auto;
 }
 
+main {
+  position: relative;
+  z-index: var(--z-content);
+  background-color: transparent;
+}
+
 main[tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* ==========================================================================
+   Persistent Fixed Atmospheric Background & Constellation Canvas
+   Visible across the entire viewport during scroll without background-attachment jank.
+   ========================================================================== */
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-page-bg);
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.page-bg__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.38;
+  filter: brightness(0.78) contrast(1.06);
+  user-select: none;
+}
+
+.page-bg__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 60% 54% at 50% 44%,
+      rgba(5, 10, 24, 0.56) 0%,
+      rgba(5, 10, 24, 0.46) 58%,
+      rgba(5, 10, 24, 0.66) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(5, 10, 24, 0.24) 0%,
+      rgba(5, 10, 24, 0.08) 38%,
+      rgba(5, 10, 24, 0.24) 100%
+    ),
+    radial-gradient(
+      ellipse 46% 38% at 22% 18%,
+      var(--hero-glow-primary),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 42% 36% at 82% 76%,
+      var(--hero-glow-secondary),
+      transparent 74%
+    );
+}
+
+.ambient-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-particles);
+  pointer-events: none;
 }
 
 /* Layout Container */
@@ -125,8 +193,10 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .section {
+  position: relative;
   padding-block: var(--section-py);
   scroll-margin-top: 6rem;
+  background-color: transparent;
 }
 
 .section--compact {
@@ -140,8 +210,8 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .bezel-shell {
   padding: 8px;
   border-radius: var(--radius-xl);
-  background-color: var(--color-surface-elevated);
-  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface-shell);
+  border: 1px solid var(--color-border-card);
   box-shadow: var(--shadow-ambient);
 }
 
@@ -396,7 +466,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   z-index: var(--z-drawer);
   padding: 1.25rem;
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-solid);
   border: 1.5px solid var(--color-border-control);
   box-shadow: var(--shadow-ambient);
   opacity: 0;
@@ -557,10 +627,6 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   background-color: rgba(8, 19, 29, 0.16);
 }
 
-[data-theme="light"] .btn--primary .btn-icon-circle {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
 .btn--secondary .btn-icon-circle,
 .btn--ghost .btn-icon-circle {
   background-color: var(--color-surface-hover);
@@ -672,6 +738,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   margin-top: 0.85rem;
   font-size: 1.05rem;
   color: var(--color-text-secondary);
+  text-shadow: 0 1px 12px rgba(5, 10, 24, 0.68);
 }
 
 .tag-pill {
@@ -701,7 +768,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 /* ==========================================================================
-   Hero — Centered Full-Viewport Figma Composition + Atmospheric Artwork
+   Hero — Centered Full-Viewport Composition over Global Atmospheric Artwork
    ========================================================================== */
 
 .hero {
@@ -713,93 +780,12 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   padding-top: clamp(6.5rem, 11.5vh, 8.25rem);
   padding-bottom: clamp(4.75rem, 8.5vh, 6rem);
   overflow: hidden;
-  background-color: var(--bg-canvas);
-}
-
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-hero-media);
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hero-media__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% center;
-  opacity: 0.5;
-  filter: saturate(1.06);
-  transition: opacity var(--duration-base) var(--ease-out-expo);
-}
-
-[data-theme="light"] .hero-media__img {
-  opacity: 0.085;
-  filter: saturate(0.85) contrast(1.04);
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: var(--z-hero-overlay);
-  pointer-events: none;
-  background-image:
-    radial-gradient(
-      ellipse 52% 60% at 48% 48%,
-      rgba(5, 10, 24, 0.88) 0%,
-      rgba(5, 10, 24, 0.62) 48%,
-      rgba(5, 10, 24, 0.14) 84%,
-      rgba(5, 10, 24, 0.36) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(5, 10, 24, 0.52) 0%,
-      rgba(5, 10, 24, 0.08) 24%,
-      rgba(5, 10, 24, 0.1) 66%,
-      rgba(5, 10, 24, 0.86) 89%,
-      #050a18 100%
-    ),
-    radial-gradient(
-      ellipse 44% 38% at 22% 20%,
-      var(--hero-glow-primary),
-      transparent 72%
-    );
-}
-
-[data-theme="light"] .hero-overlay {
-  background-image:
-    radial-gradient(
-      ellipse 58% 60% at 50% 48%,
-      rgba(245, 248, 252, 0.94) 0%,
-      rgba(245, 248, 252, 0.72) 64%,
-      rgba(245, 248, 252, 0.48) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(245, 248, 252, 0.86) 0%,
-      rgba(245, 248, 252, 0.68) 62%,
-      #f5f8fc 100%
-    ),
-    radial-gradient(
-      ellipse 48% 36% at 24% 20%,
-      var(--hero-glow-primary),
-      transparent 70%
-    );
-}
-
-.hero-particles {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: var(--z-hero-particles);
-  pointer-events: none;
+  background-color: transparent;
 }
 
 .hero-content {
   position: relative;
-  z-index: var(--z-hero-content);
+  z-index: var(--z-content);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -857,6 +843,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   line-height: 1.65;
   color: var(--color-text-secondary);
   text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(5, 10, 24, 0.72);
 }
 
 .hero-actions {
@@ -923,7 +910,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   bottom: 1.15rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: var(--z-hero-content);
+  z-index: var(--z-content);
   display: inline-grid;
   place-items: center;
   width: 44px;
@@ -971,6 +958,7 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .about-copy {
   display: grid;
   gap: 1.1rem;
+  text-shadow: 0 1px 12px rgba(5, 10, 24, 0.68);
 }
 
 .about-lead {
@@ -1409,8 +1397,15 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
    ========================================================================== */
 
 .site-footer {
+  position: relative;
+  z-index: var(--z-content);
   padding-block: 2.5rem 3.25rem;
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-border-card);
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 10, 24, 0.28) 0%,
+    rgba(5, 10, 24, 0.56) 100%
+  );
 }
 
 .footer-inner {
@@ -1474,29 +1469,24 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 @media (max-width: 768px) {
-  .hero-media__img {
-    object-position: 76% center;
-    opacity: 0.44;
+  .page-bg__image {
+    object-position: 43% 38%;
+    opacity: 0.36;
   }
 
-  [data-theme="light"] .hero-media__img {
-    opacity: 0.075;
-  }
-
-  .hero-overlay {
+  .page-bg__scrim {
     background-image:
       radial-gradient(
-        ellipse 82% 62% at 50% 48%,
-        rgba(5, 10, 24, 0.92) 0%,
-        rgba(5, 10, 24, 0.74) 58%,
-        rgba(5, 10, 24, 0.36) 100%
+        ellipse 82% 58% at 50% 42%,
+        rgba(5, 10, 24, 0.58) 0%,
+        rgba(5, 10, 24, 0.48) 60%,
+        rgba(5, 10, 24, 0.68) 100%
       ),
       linear-gradient(
         to bottom,
-        rgba(5, 10, 24, 0.62) 0%,
-        rgba(5, 10, 24, 0.24) 28%,
-        rgba(5, 10, 24, 0.28) 68%,
-        #050a18 100%
+        rgba(5, 10, 24, 0.28) 0%,
+        rgba(5, 10, 24, 0.12) 40%,
+        rgba(5, 10, 24, 0.28) 100%
       );
   }
 }
@@ -1577,7 +1567,6 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
   .btn-icon-circle,
   .social-chip,
   .social-icon-btn,
-  .hero-media__img,
   .hero-scroll-cue,
   .filter-pill,
   .project-card,

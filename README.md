@@ -5,8 +5,8 @@ Production personal portfolio published on GitHub Pages at [https://rainbowdash2
 ## Architecture
 
 - **Semantic HTML5** (`index.html`) with strict `'self'` Content Security Policy, landmarks, skip link, and SEO/OpenGraph metadata.
-- **Modular CSS3** (`css/tokens.css`, `css/styles.css`) featuring WCAG 2.2 AA verified dark and light themes, concentric rounded containers, self-hosted variable WOFF2 fonts (`Plus Jakarta Sans` and `JetBrains Mono`), and reduced-motion compliance.
-- **Vanilla ES6+ JavaScript** (`js/theme-init.js`, `js/config.js`, `js/i18n.js`, `js/projects.js`, `js/main.js`) with safe DOM rendering (`createElement`, `textContent`, `replaceChildren` — zero `innerHTML`), full ES/EN bilingual switching, accessible project category filtering, theme toggle, mobile drawer, and clipboard copy feedback.
+- **Modular CSS3** (`css/tokens.css`, `css/styles.css`) featuring a WCAG 2.2 AA verified dark-only midnight palette, persistent fixed background artwork with calibrated low-key scrim, semi-translucent concentric rounded containers, self-hosted variable WOFF2 fonts (`Plus Jakarta Sans` and `JetBrains Mono`), and reduced-motion compliance.
+- **Vanilla ES6+ JavaScript** (`js/lang-init.js`, `js/config.js`, `js/i18n.js`, `js/projects.js`, `js/particles.js`, `js/main.js`) with safe DOM rendering (`createElement`, `textContent`, `replaceChildren` — zero `innerHTML`), full ES/EN bilingual switching, accessible project category filtering, subtle ambient constellation canvas, mobile drawer, and clipboard copy feedback.
 - **Optimized Media & Public CVs**: Lightweight WebP screenshots and vector SVG previews under `assets/images/`, plus public sanitized PDFs under `assets/cv/`.
 
 ## Privacy & Security

@@ -11,7 +11,6 @@ export const SITE_CONFIG = Object.freeze({
     software: 'assets/cv/Jose_Ayala_CV_Software.pdf',
   }),
   storageKeys: Object.freeze({
-    theme: 'ja-portfolio-theme',
     lang: 'ja-portfolio-lang',
   }),
 });

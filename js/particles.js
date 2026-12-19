@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Hero Constellation Particles — Vanilla ES6 Module
-   Subtle cyan/indigo node constellation with strict performance & a11y bounds:
+   Global Ambient Constellation Particles — Vanilla ES6 Module (Dark-Only)
+   Subtle cyan/indigo node constellation rendered on a fixed viewport canvas:
    - Max 42 particles on desktop, max 18 on mobile (<= 768px)
    - Device pixel ratio capped at 2
-   - Auto-pauses rAF on document.hidden or Hero leaving viewport
+   - Auto-pauses rAF when document.hidden === true
    - Static single frame under prefers-reduced-motion: reduce
    - Strict CSP compatible (pure Canvas 2D API, zero dynamic code or unsafe sinks)
    ========================================================================== */
@@ -12,21 +12,12 @@ const DESKTOP_MAX_PARTICLES = 42;
 const MOBILE_MAX_PARTICLES = 18;
 const MOBILE_BREAKPOINT = 768;
 
-const PALETTES = Object.freeze({
-  dark: Object.freeze({
-    nodes: ['56, 189, 248', '103, 232, 249', '129, 140, 248'],
-    linkRgb: '96, 165, 250',
-    nodeAlphaMin: 0.24,
-    nodeAlphaMax: 0.56,
-    linkAlphaMax: 0.16,
-  }),
-  light: Object.freeze({
-    nodes: ['3, 105, 161', '29, 78, 216', '67, 56, 202'],
-    linkRgb: '29, 78, 216',
-    nodeAlphaMin: 0.14,
-    nodeAlphaMax: 0.3,
-    linkAlphaMax: 0.1,
-  }),
+const PALETTE = Object.freeze({
+  nodes: Object.freeze(['56, 189, 248', '103, 232, 249', '129, 140, 248']),
+  linkRgb: '96, 165, 250',
+  nodeAlphaMin: 0.22,
+  nodeAlphaMax: 0.5,
+  linkAlphaMax: 0.14,
 });
 
 function createDeterministicSeed(index) {
@@ -34,11 +25,10 @@ function createDeterministicSeed(index) {
   return x - Math.floor(x);
 }
 
-export function initHeroParticles(canvasId = 'hero-particles') {
+export function initAmbientParticles(canvasId = 'ambient-particles') {
   const canvas = document.getElementById(canvasId);
   if (!(canvas instanceof HTMLCanvasElement)) {
     return {
-      setTheme() {},
       destroy() {},
     };
   }
@@ -46,20 +36,16 @@ export function initHeroParticles(canvasId = 'hero-particles') {
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     return {
-      setTheme() {},
       destroy() {},
     };
   }
 
-  const hostSection = canvas.closest('section') || canvas.parentElement || document.body;
   const reducedMotionQuery =
     typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-reduced-motion: reduce)')
       : null;
 
-  let theme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   let reducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
-  let isVisible = true;
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -87,14 +73,14 @@ export function initHeroParticles(canvasId = 'hero-particles') {
       const s5 = createDeterministicSeed(i * 5 + 5);
 
       const angle = s3 * Math.PI * 2;
-      const speed = 0.14 + s4 * 0.24;
+      const speed = 0.14 + s4 * 0.22;
 
       next.push({
         x: s1 * width,
         y: s2 * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        radius: 1.15 + s5 * 1.35,
+        radius: 1.1 + s5 * 1.3,
         toneIndex: i % 3,
         alphaFactor: s4,
       });
@@ -103,9 +89,8 @@ export function initHeroParticles(canvasId = 'hero-particles') {
   }
 
   function resizeCanvas() {
-    const rect = hostSection.getBoundingClientRect();
-    const nextWidth = Math.max(1, Math.round(rect.width));
-    const nextHeight = Math.max(1, Math.round(rect.height));
+    const nextWidth = Math.max(1, Math.round(window.innerWidth));
+    const nextHeight = Math.max(1, Math.round(window.innerHeight));
     const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
 
     width = nextWidth;
@@ -122,7 +107,6 @@ export function initHeroParticles(canvasId = 'hero-particles') {
   }
 
   function drawFrame(stepDelta) {
-    const palette = PALETTES[theme] || PALETTES.dark;
     const isMobile = width <= MOBILE_BREAKPOINT;
     const maxDist = isMobile ? 96 : 138;
     const maxDistSq = maxDist * maxDist;
@@ -152,8 +136,8 @@ export function initHeroParticles(canvasId = 'hero-particles') {
         const distSq = dx * dx + dy * dy;
         if (distSq < maxDistSq) {
           const proximity = 1 - Math.sqrt(distSq) / maxDist;
-          const alpha = (proximity * palette.linkAlphaMax).toFixed(3);
-          ctx.strokeStyle = `rgba(${palette.linkRgb}, ${alpha})`;
+          const alpha = (proximity * PALETTE.linkAlphaMax).toFixed(3);
+          ctx.strokeStyle = `rgba(${PALETTE.linkRgb}, ${alpha})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -164,10 +148,10 @@ export function initHeroParticles(canvasId = 'hero-particles') {
 
     for (const p of particles) {
       const alpha = (
-        palette.nodeAlphaMin +
-        p.alphaFactor * (palette.nodeAlphaMax - palette.nodeAlphaMin)
+        PALETTE.nodeAlphaMin +
+        p.alphaFactor * (PALETTE.nodeAlphaMax - PALETTE.nodeAlphaMin)
       ).toFixed(3);
-      const rgb = palette.nodes[p.toneIndex] || palette.nodes[0];
+      const rgb = PALETTE.nodes[p.toneIndex] || PALETTE.nodes[0];
       ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -188,7 +172,7 @@ export function initHeroParticles(canvasId = 'hero-particles') {
   }
 
   function tick(timestamp) {
-    if (document.hidden || !isVisible || reducedMotion) {
+    if (document.hidden || reducedMotion) {
       stopLoop(reducedMotion ? 'reduced-static' : 'paused');
       return;
     }
@@ -208,7 +192,7 @@ export function initHeroParticles(canvasId = 'hero-particles') {
       return;
     }
 
-    if (document.hidden || !isVisible) {
+    if (document.hidden) {
       stopLoop('paused');
       return;
     }
@@ -236,24 +220,10 @@ export function initHeroParticles(canvasId = 'hero-particles') {
     resizeTimer = window.setTimeout(() => {
       resizeTimer = null;
       resizeCanvas();
-      if (reducedMotion || document.hidden || !isVisible) {
+      if (reducedMotion || document.hidden) {
         drawFrame(0);
       }
     }, 120);
-  }
-
-  let intersectionObserver = null;
-  if (typeof IntersectionObserver === 'function') {
-    intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          isVisible = entry.isIntersecting;
-          syncPlayback();
-        }
-      },
-      { threshold: 0.01 }
-    );
-    intersectionObserver.observe(hostSection);
   }
 
   document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -266,22 +236,11 @@ export function initHeroParticles(canvasId = 'hero-particles') {
   syncPlayback();
 
   return {
-    setTheme(nextTheme) {
-      const normalized = nextTheme === 'light' ? 'light' : 'dark';
-      if (normalized === theme) return;
-      theme = normalized;
-      if (reducedMotion || rafId === null) {
-        drawFrame(0);
-      }
-    },
     destroy() {
       stopLoop('paused');
       if (resizeTimer !== null) {
         window.clearTimeout(resizeTimer);
         resizeTimer = null;
-      }
-      if (intersectionObserver) {
-        intersectionObserver.disconnect();
       }
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);

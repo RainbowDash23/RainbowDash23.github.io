@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050a18">
   <meta
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
@@ -54,13 +56,28 @@
     type="image/webp"
   >
 
-  <!-- Synchronous external theme & language bootstrap (strict CSP, zero FOUC) -->
-  <script src="js/theme-init.js"></script>
+  <!-- Synchronous external language bootstrap (strict CSP, zero FOUC) -->
+  <script src="js/lang-init.js"></script>
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body id="top">
+  <div class="page-bg" aria-hidden="true">
+    <img
+      class="page-bg__image"
+      src="assets/images/hero-bg.webp"
+      alt=""
+      aria-hidden="true"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+    >
+    <div class="page-bg__scrim" aria-hidden="true"></div>
+  </div>
+  <canvas id="ambient-particles" class="ambient-particles" aria-hidden="true"></canvas>
+
   <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">
     Saltar al contenido principal
   </a>
@@ -89,17 +106,6 @@
           title="Cambiar idioma a inglés"
         >
           <span id="lang-toggle-label">EN</span>
-        </button>
-
-        <button
-          type="button"
-          id="theme-toggle"
-          class="icon-control"
-          aria-label="Cambiar a tema claro"
-          aria-pressed="false"
-          title="Cambiar a tema claro"
-        >
-          <span id="theme-toggle-icon" aria-hidden="true"></span>
         </button>
 
         <a class="btn btn--primary btn--sm btn--no-icon nav-cv-cta" href="#contact" data-i18n="nav.cvButton">
@@ -164,20 +170,6 @@
   <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section id="hero" class="hero" aria-labelledby="hero-heading">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          class="hero-media__img"
-          src="assets/images/hero-bg.webp"
-          alt=""
-          width="1600"
-          height="900"
-          fetchpriority="high"
-          decoding="async"
-        >
-      </div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <canvas id="hero-particles" class="hero-particles" aria-hidden="true"></canvas>
-
       <div class="container hero-content">
         <span class="hero-badge">
           <span class="status-dot" aria-hidden="true"></span>

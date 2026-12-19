@@ -1,15 +1,12 @@
 import { SITE_CONFIG } from './config.js';
 import { TRANSLATIONS } from './i18n.js';
-import { initHeroParticles } from './particles.js';
+import { initAmbientParticles } from './particles.js';
 import { PROJECTS } from './projects.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-let particlesController = null;
-
 const state = {
   lang: 'es',
-  theme: 'dark',
   category: 'all',
   activeSection: null,
   menuOpen: false,
@@ -67,8 +64,6 @@ const ICONS = Object.freeze({
   arrowUpRight: ['M7 17L17 7', 'M8 7h9v9'],
   code: ['M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21'],
   check: ['M5 12.5l4.5 4.5L19 7.5'],
-  sun: ['M12 4v2', 'M12 18v2', 'M4.93 4.93l1.41 1.41', 'M17.66 17.66l1.41 1.41', 'M2 12h2', 'M20 12h2', 'M6.34 17.66l-1.41 1.41', 'M19.07 4.93l-1.41 1.41', 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
-  moon: ['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'],
 });
 
 function getNestedValue(obj, path) {
@@ -86,27 +81,6 @@ function announceLive(elementId, message) {
   window.requestAnimationFrame(() => {
     el.textContent = message;
   });
-}
-
-function updateThemeUI() {
-  const dict = getDict();
-  const root = document.documentElement;
-  root.setAttribute('data-theme', state.theme);
-
-  const toggleBtn = document.getElementById('theme-toggle');
-  const iconSlot = document.getElementById('theme-toggle-icon');
-  if (toggleBtn && iconSlot) {
-    const isDark = state.theme === 'dark';
-    const label = isDark ? dict.a11y.switchToLight : dict.a11y.switchToDark;
-    toggleBtn.setAttribute('aria-label', label);
-    toggleBtn.setAttribute('title', label);
-    toggleBtn.setAttribute('aria-pressed', String(!isDark));
-    iconSlot.replaceChildren(createSvgIcon(isDark ? ICONS.sun : ICONS.moon, 18));
-  }
-
-  if (particlesController) {
-    particlesController.setTheme(state.theme);
-  }
 }
 
 function updateLanguageUI() {
@@ -164,7 +138,6 @@ function updateLanguageUI() {
   renderProjects(false);
   renderCredentials();
   syncExternalSocialLinks();
-  updateThemeUI();
 }
 
 function renderCapabilities() {
@@ -702,15 +675,6 @@ function initScrollReveals() {
 }
 
 function bindEvents() {
-  const themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      safeStorageSet(SITE_CONFIG.storageKeys.theme, state.theme);
-      updateThemeUI();
-    });
-  }
-
   const langBtn = document.getElementById('lang-toggle');
   if (langBtn) {
     langBtn.addEventListener('click', () => {
@@ -831,15 +795,6 @@ function hydrateStaticConfig() {
 }
 
 function init() {
-  const initialTheme = document.documentElement.getAttribute('data-theme');
-  const savedTheme = safeStorageGet(SITE_CONFIG.storageKeys.theme);
-  state.theme =
-    savedTheme === 'light' || savedTheme === 'dark'
-      ? savedTheme
-      : initialTheme === 'light'
-        ? 'light'
-        : 'dark';
-
   const initialLang = document.documentElement.getAttribute('lang');
   const savedLang = safeStorageGet(SITE_CONFIG.storageKeys.lang);
   state.lang =
@@ -850,7 +805,7 @@ function init() {
         : 'es';
 
   document.documentElement.classList.add('js-ready');
-  particlesController = initHeroParticles('hero-particles');
+  initAmbientParticles('ambient-particles');
   hydrateStaticConfig();
   bindEvents();
   updateLanguageUI();

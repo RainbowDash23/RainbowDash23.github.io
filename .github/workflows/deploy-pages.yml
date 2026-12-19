@@ -60,7 +60,7 @@ jobs:
               'css/tokens.css',
               'css/styles.css',
               'js/config.js',
-              'js/theme-init.js',
+              'js/lang-init.js',
               'js/i18n.js',
               'js/projects.js',
               'js/particles.js',
