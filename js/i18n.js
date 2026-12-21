@@ -3,7 +3,7 @@ export const TRANSLATIONS = Object.freeze({
     meta: Object.freeze({
       title: 'Jose Ayala — Ciberseguridad SOC y Desarrollo Back-end / Full-Stack',
       description:
-        'Portafolio profesional de Jose Antonio Ayala Agudelo: Ciberseguridad (SOC / Redes), Cisco CyberOps Associate y Desarrollo Back-end / Full-Stack con TypeScript, Python, Node.js, PostgreSQL y Docker.',
+        'Portafolio profesional de Jose Antonio Ayala Agudelo: Estudiante de Ingeniería Electrónica, Analista en Seguridad Informática (SOC / Redes) y Desarrollo Back-end / Full-Stack con TypeScript, Python, Node.js, PostgreSQL y Docker.',
     }),
     a11y: Object.freeze({
       skipToContent: 'Saltar al contenido principal',
@@ -33,7 +33,7 @@ export const TRANSLATIONS = Object.freeze({
       greeting: 'Hola, soy',
       name: 'Jose Ayala',
       subtitle:
-        'Ingeniería Electrónica (UNAD) · Cisco CyberOps Associate · Operaciones SOC con SentinelOps y desarrollo Back-end seguro.',
+        'Est. Ingeniería Electrónica · Analista en Seguridad Informática · Operaciones SOC con SentinelOps y desarrollo Back-end seguro.',
       ctaProjects: 'Ver proyectos',
       ctaContact: 'Contactar / CV',
     }),
@@ -192,7 +192,7 @@ export const TRANSLATIONS = Object.freeze({
     meta: Object.freeze({
       title: 'Jose Ayala — Cybersecurity SOC & Back-end / Full-Stack Engineering',
       description:
-        'Professional portfolio of Jose Antonio Ayala Agudelo: Cybersecurity (SOC / Network Security), Cisco CyberOps Associate, and Back-end / Full-Stack Development with TypeScript, Python, Node.js, PostgreSQL, and Docker.',
+        'Professional portfolio of Jose Antonio Ayala Agudelo: Electronic Engineering Student, Information Security Analyst (SOC / Network Security), and Back-end / Full-Stack Development with TypeScript, Python, Node.js, PostgreSQL, and Docker.',
     }),
     a11y: Object.freeze({
       skipToContent: 'Skip to main content',
@@ -222,7 +222,7 @@ export const TRANSLATIONS = Object.freeze({
       greeting: "Hi, I'm",
       name: 'Jose Ayala',
       subtitle:
-        'Electronic Engineering (UNAD) · Cisco CyberOps Associate · SOC operations with SentinelOps & secure Back-end engineering.',
+        'Electronic Engineering Student · Information Security Analyst · SOC Operations with SentinelOps and secure Back-end development.',
       ctaProjects: 'View projects',
       ctaContact: 'Contact / CV',
     }),
