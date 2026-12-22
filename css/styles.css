@@ -821,6 +821,8 @@ main[tabindex="-1"]:focus:not(:focus-visible) {
 .hero-name-gradient {
   display: inline-block;
   margin-inline-start: 0.06em;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
   color: var(--color-accent);
   background-image: var(--gradient-hero-name);
   -webkit-background-clip: text;
